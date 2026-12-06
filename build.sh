@@ -12,8 +12,16 @@ if [ ! -z "$DOCKER_REGISTRY_URL" ]; then
 	echo $DOCKER_REGISTRY_PASSWORD | docker login -u $DOCKER_REGISTRY_ID $DOCKER_REGISTRY_URL --password-stdin
 fi
 
-docker buildx bake --push
+docker compose build
+
+if [ ! -z "$DOCKER_REGISTRY_URL" ]; then 
+  docker compose push
+fi
 
 export BUILD_VERSION=latest
 
-docker buildx bake --push
+docker compose build
+
+if [ ! -z "$DOCKER_REGISTRY_URL" ]; then 
+  docker compose push
+fi

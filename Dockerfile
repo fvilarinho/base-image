@@ -1,4 +1,4 @@
-FROM alpine:latest
+FROM alpine:3.25.0
 
 LABEL maintainer="fvilarinho@gmail.com"
 
